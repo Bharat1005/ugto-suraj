@@ -70,6 +70,12 @@ function doPost(e) {
       data = e.parameter;
     }
     
+    // Clean phone number: prevent Google Sheets from interpreting '+' as a formula (prevents #ERROR!)
+    var phoneVal = data.phone ? String(data.phone).trim() : "";
+    if (phoneVal && (phoneVal.charAt(0) === '+' || phoneVal.charAt(0) === '=')) {
+      phoneVal = "'" + phoneVal;
+    }
+
     // Append the lead row into the sheet with exact Page Name
     sheet.appendRow([
       data.id || ("LEAD-" + Math.floor(100000 + Math.random() * 900000)),
@@ -80,7 +86,7 @@ function doPost(e) {
       data.productName || "",
       data.size || data.productId || "",
       data.name || "",
-      data.phone || "",
+      phoneVal,
       data.email || "",
       data.message || "",
       data.consent || (data.marketingConsent ? "Yes (WhatsApp, SMS, Email)" : "No")

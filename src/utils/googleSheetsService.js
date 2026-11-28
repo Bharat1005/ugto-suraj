@@ -52,6 +52,12 @@ export async function submitLeadToGoogleSheets(lead) {
     }
   }
 
+  // Format phone number to prevent Google Sheets from treating '+' as formula operator
+  let formattedPhone = lead.phone ? String(lead.phone).trim() : '';
+  if (formattedPhone && (formattedPhone.startsWith('+') || formattedPhone.startsWith('='))) {
+    formattedPhone = "'" + formattedPhone;
+  }
+
   const payload = {
     id: leadId,
     timestamp,
@@ -63,11 +69,12 @@ export async function submitLeadToGoogleSheets(lead) {
     productId: lead.productId || "",
     size: lead.size || "Standard",
     name: lead.name || "",
-    phone: lead.phone || "",
+    phone: formattedPhone,
     email: lead.email || "",
     consent: lead.consent || (lead.marketingConsent ? "Yes (WhatsApp, SMS, Email)" : "No"),
     marketingConsent: lead.marketingConsent !== undefined ? lead.marketingConsent : true,
     message: lead.message || "",
+    clientForwarded: true,
     sheetId: GOOGLE_SHEET_ID
   };
 
