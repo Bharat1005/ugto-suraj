@@ -12,9 +12,11 @@ import {
   ExternalLink,
   MessageSquare,
   RefreshCw,
-  Mail
+  Mail,
+  Globe
 } from 'lucide-react';
 import { submitLeadToGoogleSheets, GOOGLE_SHEET_URL } from '../../utils/googleSheetsService';
+import { COUNTRIES, getInitialCountry, detectCountryAsync, formatPhoneNumber } from '../../utils/countryService';
 
 export default function NotifyMeModal({ 
   isOpen, 
@@ -22,6 +24,7 @@ export default function NotifyMeModal({
   product, 
   selectedSize = "L" 
 }) {
+  const [selectedCountry, setSelectedCountry] = useState(getInitialCountry);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -35,6 +38,13 @@ export default function NotifyMeModal({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedLead, setSubmittedLead] = useState(null);
   const [copiedId, setCopiedId] = useState(false);
+
+  // Auto-detect visitor's country on mount
+  useEffect(() => {
+    detectCountryAsync((country) => {
+      setSelectedCountry(country);
+    });
+  }, []);
 
   useEffect(() => {
     if (selectedSize) {
@@ -65,14 +75,26 @@ export default function NotifyMeModal({
     }
   };
 
+  const handlePhoneChange = (e) => {
+    const formatted = formatPhoneNumber(e.target.value, selectedCountry.code);
+    setFormData(prev => ({ ...prev, phone: formatted }));
+    if (errors.phone) {
+      setErrors(prev => ({ ...prev, phone: null }));
+    }
+  };
+
   const validate = () => {
     const errs = {};
     if (!formData.name.trim()) errs.name = "Please enter your name";
+    
+    const digitsOnly = formData.phone.trim().replace(/\D/g, '');
+    const minDigits = selectedCountry.minDigits || 8;
     if (!formData.phone.trim()) {
       errs.phone = "Please enter your contact number";
-    } else if (formData.phone.trim().replace(/\D/g, '').length < 10) {
-      errs.phone = "Enter a valid 10-digit mobile number";
+    } else if (digitsOnly.length < minDigits) {
+      errs.phone = `Enter a valid ${minDigits}-digit mobile number`;
     }
+
     if (!formData.email.trim()) {
       errs.email = "Please enter your email ID";
     } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(formData.email.trim())) {
@@ -89,19 +111,20 @@ export default function NotifyMeModal({
     setIsSubmitting(true);
 
     try {
+      const fullPhone = `${selectedCountry.code} ${formData.phone.trim()}`;
       const result = await submitLeadToGoogleSheets({
         leadType: "Product Drop Notification",
         productName: product.name,
         productId: product.id,
         size: formData.size,
         name: formData.name.trim(),
-        phone: formData.phone.trim(),
+        phone: fullPhone,
         email: formData.email.trim(),
         consent: formData.marketingConsent ? "Yes (WhatsApp, SMS, Email)" : "No Consent",
         marketingConsent: formData.marketingConsent,
         message: formData.note 
-          ? `Note: ${formData.note} | Consent: ${formData.marketingConsent ? 'WhatsApp/SMS/Email Opted In' : 'Opted Out'}` 
-          : `Reserved Size: ${formData.size} | Consent: ${formData.marketingConsent ? 'WhatsApp/SMS/Email Opted In' : 'Opted Out'}`,
+          ? `Note: ${formData.note} | Country: ${selectedCountry.name} (${selectedCountry.flag})` 
+          : `Reserved Size: ${formData.size} | Country: ${selectedCountry.name} (${selectedCountry.flag})`,
         pageName: `Product Page: ${product.name} (${product.id})`,
         pageUrl: window.location.href,
         sourcePage: window.location.pathname
@@ -297,27 +320,48 @@ export default function NotifyMeModal({
                 )}
               </div>
 
-              {/* Phone / WhatsApp */}
+              {/* Phone / WhatsApp with Auto-Detected Country Selector */}
               <div className="space-y-1">
-                <label htmlFor="modal-phone" className="block text-xs font-medium text-neutral-700">
-                  Contact Number (WhatsApp) <span className="text-[#BF3B2C]">*</span>
-                </label>
-                <div className="flex gap-2">
-                  <span className="px-2.5 py-2 text-xs bg-neutral-100 border border-neutral-300 text-neutral-700 shrink-0 font-mono">
-                    +91
+                <div className="flex items-center justify-between">
+                  <label htmlFor="modal-phone" className="block text-xs font-medium text-neutral-700">
+                    Contact / WhatsApp Number <span className="text-[#BF3B2C]">*</span>
+                  </label>
+                  <span className="text-[10px] text-neutral-500 font-medium">
+                    Auto-detected: <span className="font-semibold text-neutral-800">{selectedCountry.flag} {selectedCountry.name}</span>
                   </span>
+                </div>
+
+                <div className="flex gap-2">
+                  <div className="relative shrink-0">
+                    <select
+                      value={selectedCountry.code}
+                      onChange={(e) => {
+                        const match = COUNTRIES.find(c => c.code === e.target.value);
+                        if (match) setSelectedCountry(match);
+                      }}
+                      className="h-full px-2 py-2 text-xs bg-neutral-100 border border-neutral-300 text-neutral-800 rounded-none outline-none focus:border-[#BF3B2C] cursor-pointer font-mono"
+                      title="Select Country Dial Code"
+                    >
+                      {COUNTRIES.map(c => (
+                        <option key={`${c.iso}-${c.code}`} value={c.code}>
+                          {c.flag} {c.code} ({c.iso})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
                   <input
                     id="modal-phone"
                     name="phone"
                     type="tel"
                     required
                     value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="99999 99999"
-                    maxLength={14}
+                    onChange={handlePhoneChange}
+                    placeholder={selectedCountry.format || "99999 99999"}
+                    maxLength={16}
                     className={`flex-1 px-3 py-2 text-xs bg-[#FCFAF7] border ${
                       errors.phone ? 'border-red-500 bg-red-50/20' : 'border-neutral-300 focus:border-[#BF3B2C]'
-                    } rounded-none outline-none`}
+                    } rounded-none outline-none font-mono`}
                   />
                 </div>
                 {errors.phone && (

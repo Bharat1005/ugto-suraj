@@ -25,13 +25,17 @@ import {
 } from 'lucide-react';
 import InnerPageBanner from '../Common/InnerPageBanner';
 import { submitLeadToGoogleSheets } from '../../utils/googleSheetsService';
+import { COUNTRIES, getInitialCountry, detectCountryAsync, formatPhoneNumber } from '../../utils/countryService';
 
 export default function ContactPage({ onNavigate, onNavigateHome }) {
+  const initialCountry = getInitialCountry();
+  const [selectedCountry, setSelectedCountry] = useState(initialCountry);
+
   // Form state
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    countryCode: '+91',
+    countryCode: initialCountry.code,
     phone: '',
     orderId: '',
     queryType: '',
@@ -44,6 +48,14 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
   const [copiedTicket, setCopiedTicket] = useState(false);
   const [savedInquiries, setSavedInquiries] = useState([]);
   const [activeFaq, setActiveFaq] = useState(null);
+
+  // Auto-detect visitor's country on mount
+  useEffect(() => {
+    detectCountryAsync((country) => {
+      setSelectedCountry(country);
+      setFormData(prev => ({ ...prev, countryCode: country.code }));
+    });
+  }, []);
 
   // Load prior inquiries from localStorage on mount
   useEffect(() => {
@@ -68,14 +80,12 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
     "Other"
   ];
 
-  const countryCodes = [
-    { code: "+91", label: "India (+91)" },
-    { code: "+1", label: "USA / Canada (+1)" },
-    { code: "+44", label: "UK (+44)" },
-    { code: "+971", label: "UAE (+971)" },
-    { code: "+61", label: "Australia (+61)" },
-    { code: "+65", label: "Singapore (+65)" }
-  ];
+  const countryCodes = COUNTRIES.map(c => ({
+    code: c.code,
+    label: `${c.flag} ${c.code} (${c.name})`,
+    name: c.name,
+    flag: c.flag
+  }));
 
   const offlineExhibitions = [
     {
@@ -149,6 +159,22 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
     if (errors[name]) {
       setErrors(prev => ({ ...prev, [name]: null }));
     }
+  };
+
+  const handleCountryChange = (e) => {
+    const code = e.target.value;
+    const match = COUNTRIES.find(c => c.code === code);
+    if (match) setSelectedCountry(match);
+    setFormData(prev => ({
+      ...prev,
+      countryCode: code,
+      phone: formatPhoneNumber(prev.phone, code)
+    }));
+  };
+
+  const handlePhoneChange = (e) => {
+    const formatted = formatPhoneNumber(e.target.value, formData.countryCode);
+    setFormData(prev => ({ ...prev, phone: formatted }));
   };
 
   const validateForm = () => {
@@ -575,18 +601,24 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
 
                 </div>
 
-                {/* 3. Phone Input (Optional) */}
+                {/* 3. Phone Input with Auto-Detected Country Selector */}
                 <div className="space-y-1.5">
-                  <label htmlFor="phone" className="block text-xs font-semibold text-neutral-800">
-                    Contact / WhatsApp Number (Optional)
-                  </label>
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="phone" className="block text-xs font-semibold text-neutral-800">
+                      Contact / WhatsApp Number (Optional)
+                    </label>
+                    <span className="text-[10.5px] text-neutral-500 font-medium">
+                      Auto-detected: <span className="font-semibold text-neutral-800">{selectedCountry.flag} {selectedCountry.name}</span>
+                    </span>
+                  </div>
                   <div className="flex gap-2">
                     <select
                       id="countryCode"
                       name="countryCode"
                       value={formData.countryCode}
-                      onChange={handleInputChange}
-                      className="w-24 sm:w-28 px-2 py-2.5 text-xs bg-[#FAF4EB]/20 border border-neutral-300 rounded-lg outline-none focus:border-[#BF3B2C] focus:bg-white cursor-pointer"
+                      onChange={handleCountryChange}
+                      className="w-32 sm:w-36 px-2 py-2.5 text-xs bg-[#FAF4EB]/20 border border-neutral-300 rounded-lg outline-none focus:border-[#BF3B2C] focus:bg-white cursor-pointer font-mono shrink-0"
+                      title="Select Country Code"
                     >
                       {countryCodes.map(c => (
                         <option key={c.code} value={c.code}>{c.label}</option>
@@ -599,10 +631,10 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
                         name="phone"
                         type="tel"
                         value={formData.phone}
-                        onChange={handleInputChange}
-                        placeholder="99999 99999"
-                        maxLength={15}
-                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm bg-[#FAF4EB]/20 border border-neutral-300 rounded-lg outline-none focus:border-[#BF3B2C] focus:bg-white transition-all"
+                        onChange={handlePhoneChange}
+                        placeholder={selectedCountry.format || "99999 99999"}
+                        maxLength={16}
+                        className="w-full pl-9 pr-3.5 py-2.5 text-xs sm:text-sm bg-[#FAF4EB]/20 border border-neutral-300 rounded-lg outline-none focus:border-[#BF3B2C] focus:bg-white transition-all font-mono"
                       />
                       <Phone className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                     </div>
