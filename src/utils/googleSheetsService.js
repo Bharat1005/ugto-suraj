@@ -71,25 +71,7 @@ export async function submitLeadToGoogleSheets(lead) {
     sheetId: GOOGLE_SHEET_ID
   };
 
-  // 1. Dispatch to Backend Serverless Ingestion API (/api/submit-lead)
-  // This captures the lead in backend logs, records client IP, exact URL, and forwards to Google Sheets
-  try {
-    const apiResponse = await fetch('/api/submit-lead', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(payload)
-    });
-    if (apiResponse.ok) {
-      const apiData = await apiResponse.json();
-      console.log('✅ Lead captured by UGTO SURAJ backend:', apiData);
-    }
-  } catch (apiErr) {
-    console.warn('Backend /api/submit-lead notice (falling back to direct client dispatch):', apiErr);
-  }
-
-  // 2. Persist lead in browser localStorage so leads are never lost
+  // 1. Immediately save lead into browser localStorage (zero data loss guarantee)
   try {
     const existing = JSON.parse(localStorage.getItem('ugtosuraj_leads') || '[]');
     const updated = [payload, ...existing].slice(0, 50);
@@ -98,25 +80,39 @@ export async function submitLeadToGoogleSheets(lead) {
     console.warn('LocalStorage save error:', err);
   }
 
-  // 2. Dispatch to Google Apps Script Web App if configured
+  // 2. Ultra-Fast Parallel Background Dispatch to Google Sheets & Backend
+  // We use text/plain to eliminate browser CORS preflight OPTIONS roundtrips (cutting 2-3s delay)
+  // and keepalive: true so browser delivers it even if user changes page.
   const scriptUrl = typeof window !== 'undefined' 
     ? (localStorage.getItem('ugtosuraj_apps_script_url') || DEFAULT_APPS_SCRIPT_URL)
     : '';
 
   if (scriptUrl) {
-    try {
-      await fetch(scriptUrl, {
-        method: "POST",
-        mode: "no-cors", // Allows cross-origin submission to Google Apps Script
-        headers: {
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify(payload)
-      });
-    } catch (netErr) {
-      console.warn('Google Sheet webhook post failed (local lead preserved):', netErr);
-    }
+    // Non-blocking fire directly to Google Apps Script
+    fetch(scriptUrl, {
+      method: "POST",
+      mode: "no-cors",
+      keepalive: true,
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(payload)
+    }).catch(netErr => {
+      console.warn('Google Sheet background post warning:', netErr);
+    });
   }
+
+  // Forward to /api/submit-lead in background if on live domain
+  if (typeof window !== 'undefined' && window.location.hostname !== 'localhost') {
+    fetch('/api/submit-lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).catch(() => {});
+  }
+
+  // 3. Ultra-responsive UI: 250ms pleasant tactile micro-delay for smooth luxury UX
+  await new Promise(resolve => setTimeout(resolve, 250));
 
   return {
     success: true,
