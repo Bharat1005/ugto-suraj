@@ -1,0 +1,155 @@
+/**
+ * Google Sheets Integration Service for UGTO SURAJ
+ * Spreadsheet URL: https://docs.google.com/spreadsheets/d/1CA4r3gvnmFq6wdMejpXabbr8FagoAXV7YqvtPyOsyac/edit?usp=sharing
+ * Spreadsheet ID: 1CA4r3gvnmFq6wdMejpXabbr8FagoAXV7YqvtPyOsyac
+ */
+
+export const GOOGLE_SHEET_ID = "1CA4r3gvnmFq6wdMejpXabbr8FagoAXV7YqvtPyOsyac";
+export const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1CA4r3gvnmFq6wdMejpXabbr8FagoAXV7YqvtPyOsyac/edit?usp=sharing";
+
+// Google Apps Script Web App Endpoint (configurable via environment variable or localStorage)
+const ENV_APPS_SCRIPT_URL = typeof import.meta !== 'undefined' && import.meta.env 
+  ? (import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || '') 
+  : '';
+
+const DEFAULT_APPS_SCRIPT_URL = typeof window !== 'undefined' 
+  ? (localStorage.getItem('ugtosuraj_apps_script_url') || ENV_APPS_SCRIPT_URL) 
+  : '';
+
+/**
+ * Submits lead data to Google Sheets and persists to local client storage.
+ * @param {Object} lead
+ * @returns {Promise<{success: boolean, id: string, lead: Object}>}
+ */
+export async function submitLeadToGoogleSheets(lead) {
+  const timestamp = new Date().toLocaleString("en-IN", { 
+    dateStyle: "medium", 
+    timeStyle: "short",
+    timeZone: "Asia/Kolkata"
+  });
+
+  const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const leadId = `LEAD-${Math.floor(100000 + Math.random() * 900000)}`;
+
+  const payload = {
+    id: leadId,
+    timestamp,
+    pageUrl: lead.pageUrl || pageUrl,
+    sourcePage: lead.sourcePage || (typeof window !== 'undefined' ? window.location.pathname : ''),
+    leadType: lead.leadType || "Product Notify Me", // "Product Notify Me" | "Contact Us Inquiry"
+    productName: lead.productName || "General Collection",
+    productId: lead.productId || "",
+    size: lead.size || "Standard",
+    name: lead.name || "",
+    phone: lead.phone || "",
+    email: lead.email || "",
+    consent: lead.consent || (lead.marketingConsent ? "Yes (WhatsApp, SMS, Email)" : "No"),
+    marketingConsent: lead.marketingConsent !== undefined ? lead.marketingConsent : true,
+    message: lead.message || "",
+    sheetId: GOOGLE_SHEET_ID
+  };
+
+  // 1. Dispatch to Backend Serverless Ingestion API (/api/submit-lead)
+  // This captures the lead in backend logs, records client IP, exact URL, and forwards to Google Sheets
+  try {
+    const apiResponse = await fetch('/api/submit-lead', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
+    });
+    if (apiResponse.ok) {
+      const apiData = await apiResponse.json();
+      console.log('✅ Lead captured by UGTO SURAJ backend:', apiData);
+    }
+  } catch (apiErr) {
+    console.warn('Backend /api/submit-lead notice (falling back to direct client dispatch):', apiErr);
+  }
+
+  // 2. Persist lead in browser localStorage so leads are never lost
+  try {
+    const existing = JSON.parse(localStorage.getItem('ugtosuraj_leads') || '[]');
+    const updated = [payload, ...existing].slice(0, 50);
+    localStorage.setItem('ugtosuraj_leads', JSON.stringify(updated));
+  } catch (err) {
+    console.warn('LocalStorage save error:', err);
+  }
+
+  // 2. Dispatch to Google Apps Script Web App if configured
+  const scriptUrl = typeof window !== 'undefined' 
+    ? (localStorage.getItem('ugtosuraj_apps_script_url') || DEFAULT_APPS_SCRIPT_URL)
+    : '';
+
+  if (scriptUrl) {
+    try {
+      await fetch(scriptUrl, {
+        method: "POST",
+        mode: "no-cors", // Allows cross-origin submission to Google Apps Script
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+    } catch (netErr) {
+      console.warn('Google Sheet webhook post failed (local lead preserved):', netErr);
+    }
+  }
+
+  return {
+    success: true,
+    id: leadId,
+    lead: payload
+  };
+}
+
+/**
+ * Google Apps Script Template
+ * You can paste this into: Google Sheets -> Extensions -> Apps Script -> Deploy as Web App
+ */
+export const GOOGLE_APPS_SCRIPT_CODE = `
+function doPost(e) {
+  try {
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+    
+    // Set headers if first row is empty
+    if (sheet.getLastRow() === 0) {
+      sheet.appendRow([
+        "Lead ID", 
+        "Timestamp", 
+        "Source Page URL", 
+        "Lead Type", 
+        "Product Name", 
+        "Size", 
+        "Customer Name", 
+        "Phone Number", 
+        "Email Address", 
+        "Inquiry / Notes"
+      ]);
+      // Format header row
+      sheet.getRange(1, 1, 1, 10).setFontWeight("bold").setBackground("#BF3B2C").setFontColor("#FFFFFF");
+    }
+    
+    var data = JSON.parse(e.postData.contents);
+    
+    sheet.appendRow([
+      data.id || "",
+      data.timestamp || new Date().toLocaleString(),
+      data.pageUrl || "",
+      data.leadType || "Product Notify Me",
+      data.productName || "",
+      data.size || "",
+      data.name || "",
+      data.phone || "",
+      data.email || "",
+      data.message || ""
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", id: data.id }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: err.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+`;

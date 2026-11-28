@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+
+  <!-- 1. Home Page -->
+  <url>
+    <loc>https://ugtosuraj.com/</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/hero-fashion.jpg</image:loc>
+      <image:title>UGTO SURAJ Authentic Indian Streetwear Editorial</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/brand-logo.svg</image:loc>
+      <image:title>UGTO SURAJ Brand Logo</image:title>
+    </image:image>
+  </url>
+
+  <!-- 2. Main Shop & Collections Catalog Page -->
+  <url>
+    <loc>https://ugtosuraj.com/shop</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/banner-editorial-lifestyle.jpg</image:loc>
+      <image:title>UGTO SURAJ Cultural Streetwear Collections</image:title>
+    </image:image>
+  </url>
+
+  <!-- 3. Founder's Story & Brand Philosophy Page -->
+  <url>
+    <loc>https://ugtosuraj.com/pages/about-us</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/story-founder.jpg</image:loc>
+      <image:title>UGTO SURAJ Founder Story and Cultural Streetwear Atelier</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/story-craft.jpg</image:loc>
+      <image:title>UGTO SURAJ Craftsmanship and Hand Block Carving</image:title>
+    </image:image>
+  </url>
+
+  <!-- 4. Contact Us & Atelier Customer Care Page -->
+  <url>
+    <loc>https://ugtosuraj.com/pages/contact</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/story-journey.jpg</image:loc>
+      <image:title>UGTO SURAJ Customer Care and Atelier Inquiries</image:title>
+    </image:image>
+  </url>
+
+  <!-- 5. User Wishlist Page -->
+  <url>
+    <loc>https://ugtosuraj.com/wishlist</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <!-- 6. Category Landing: Oversized Streetwear -->
+  <url>
+    <loc>https://ugtosuraj.com/shop?category=Oversized+Streetwear</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- 7. Product 101: Mandala & Ajrakh Heritage Oversized Tee (UGS-001) -->
+  <url>
+    <loc>https://ugtosuraj.com/product/101</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d1/front.jpg</image:loc>
+      <image:title>Mandala &amp; Ajrakh Heritage Oversized Tee Front View</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d1/back.jpg</image:loc>
+      <image:title>Mandala &amp; Ajrakh Heritage Oversized Tee Back Spine Placement</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d1/side.jpg</image:loc>
+      <image:title>Mandala &amp; Ajrakh Heritage Oversized Tee Side Profile and Sleeve</image:title>
+    </image:image>
+  </url>
+
+  <!-- 8. Product 102: Surya Mandala & Kutch Arc Oversized Tee (UGS-002) -->
+  <url>
+    <loc>https://ugtosuraj.com/product/102</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d2/front.png</image:loc>
+      <image:title>Surya Mandala &amp; Kutch Arc Oversized Tee Front Studio Shot</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d2/back.png</image:loc>
+      <image:title>Surya Mandala &amp; Kutch Arc Oversized Tee Back Solar Medallion</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d2/side.png</image:loc>
+      <image:title>Surya Mandala &amp; Kutch Arc Oversized Tee Side Profile and Sleeve Border</image:title>
+    </image:image>
+  </url>
+
+  <!-- 9. Product 103: Veer Hanuman Archival Graphic Tee (UGS-003) -->
+  <url>
+    <loc>https://ugtosuraj.com/product/103</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d3/front.png</image:loc>
+      <image:title>Veer Hanuman Archival Graphic Tee Front Portrait View</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d3/back.png</image:loc>
+      <image:title>Veer Hanuman Archival Graphic Tee Statement Back Graphic Art</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d3/side.png</image:loc>
+      <image:title>Veer Hanuman Archival Graphic Tee Side Profile View</image:title>
+    </image:image>
+  </url>
+
+  <!-- 10. Product 104: Folk Heritage Sun & Flora Oversized Tee (UGS-004) -->
+  <url>
+    <loc>https://ugtosuraj.com/product/104</loc>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d4/front.png</image:loc>
+      <image:title>Folk Heritage Sun &amp; Flora Oversized Tee Front View</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d4/back.png</image:loc>
+      <image:title>Folk Heritage Sun &amp; Flora Oversized Tee Back Statement Print</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ugtosuraj.com/products/d4/side.png</image:loc>
+      <image:title>Folk Heritage Sun &amp; Flora Oversized Tee Side Profile</image:title>
+    </image:image>
+  </url>
+
+</urlset>
