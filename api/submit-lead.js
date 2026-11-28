@@ -85,7 +85,9 @@ export default async function handler(req, res) {
     if (leadsStore.length > 200) leadsStore.pop();
 
     // Forward to Google Apps Script Webhook if configured
-    const googleWebhookUrl = process.env.VITE_GOOGLE_APPS_SCRIPT_URL || process.env.GOOGLE_APPS_SCRIPT_URL;
+    const googleWebhookUrl = process.env.VITE_GOOGLE_APPS_SCRIPT_URL || 
+      process.env.GOOGLE_APPS_SCRIPT_URL || 
+      'https://script.google.com/macros/s/AKfycbx64yA33KwYhm1KRfwUQibWMVZnC1oKq7Mo6_31kMnI2tQPcqrTy2rm-Bk2gIcTcLM/exec';
     let forwardedToGoogle = false;
 
     if (googleWebhookUrl) {

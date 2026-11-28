@@ -7,14 +7,16 @@
 export const GOOGLE_SHEET_ID = "1CA4r3gvnmFq6wdMejpXabbr8FagoAXV7YqvtPyOsyac";
 export const GOOGLE_SHEET_URL = "https://docs.google.com/spreadsheets/d/1CA4r3gvnmFq6wdMejpXabbr8FagoAXV7YqvtPyOsyac/edit?usp=sharing";
 
+const DEFAULT_FALLBACK_URL = "https://script.google.com/macros/s/AKfycbx64yA33KwYhm1KRfwUQibWMVZnC1oKq7Mo6_31kMnI2tQPcqrTy2rm-Bk2gIcTcLM/exec";
+
 // Google Apps Script Web App Endpoint (configurable via environment variable or localStorage)
-const ENV_APPS_SCRIPT_URL = typeof import.meta !== 'undefined' && import.meta.env 
-  ? (import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL || '') 
-  : '';
+const ENV_APPS_SCRIPT_URL = (typeof import.meta !== 'undefined' && import.meta.env && import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL)
+  ? import.meta.env.VITE_GOOGLE_APPS_SCRIPT_URL 
+  : DEFAULT_FALLBACK_URL;
 
 const DEFAULT_APPS_SCRIPT_URL = typeof window !== 'undefined' 
-  ? (localStorage.getItem('ugtosuraj_apps_script_url') || ENV_APPS_SCRIPT_URL) 
-  : '';
+  ? (localStorage.getItem('ugtosuraj_apps_script_url') || ENV_APPS_SCRIPT_URL || DEFAULT_FALLBACK_URL) 
+  : DEFAULT_FALLBACK_URL;
 
 /**
  * Submits lead data to Google Sheets and persists to local client storage.
