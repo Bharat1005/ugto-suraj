@@ -59,10 +59,17 @@ export default async function handler(req, res) {
 
     const pageUrl = body.pageUrl || req.headers.referer || req.headers.origin || '';
     const ip = req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown';
+    const pageName = body.pageName || (
+      pageUrl.includes('/contact') ? 'Contact Us Page' :
+      pageUrl.includes('/product') ? `Product Page (${body.productName || 'Apparel'})` :
+      pageUrl.includes('/shop') ? 'Collection Shop Page' :
+      'Home Page'
+    );
 
     const payload = {
       id: leadId,
       timestamp,
+      pageName,
       pageUrl,
       sourcePage: body.sourcePage || '',
       leadType: body.leadType || 'Contact Inquiry',

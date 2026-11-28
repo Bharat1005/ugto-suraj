@@ -31,14 +31,34 @@ export async function submitLeadToGoogleSheets(lead) {
   });
 
   const pageUrl = typeof window !== 'undefined' ? window.location.href : '';
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
   const leadId = `LEAD-${Math.floor(100000 + Math.random() * 900000)}`;
+
+  // Determine clear, human-readable Page Name
+  let pageName = lead.pageName || '';
+  if (!pageName) {
+    if (pathname === '/' || pathname === '') {
+      pageName = lead.productName ? `Home Page (${lead.productName})` : 'Home Page';
+    } else if (pathname.includes('/contact')) {
+      pageName = 'Contact Us Page';
+    } else if (pathname.includes('/shop')) {
+      pageName = 'Our Collection / Shop Page';
+    } else if (pathname.includes('/story')) {
+      pageName = 'Brand Story Page';
+    } else if (pathname.includes('/product')) {
+      pageName = `Product Detail Page: ${lead.productName || ''}`;
+    } else {
+      pageName = pathname;
+    }
+  }
 
   const payload = {
     id: leadId,
     timestamp,
+    pageName,
     pageUrl: lead.pageUrl || pageUrl,
-    sourcePage: lead.sourcePage || (typeof window !== 'undefined' ? window.location.pathname : ''),
-    leadType: lead.leadType || "Product Notify Me", // "Product Notify Me" | "Contact Us Inquiry"
+    sourcePage: lead.sourcePage || pathname,
+    leadType: lead.leadType || "Product Notify Me", // "Product Notify Me" | "Contact Us Inquiry" | "VIP Inner Circle Newsletter"
     productName: lead.productName || "General Collection",
     productId: lead.productId || "",
     size: lead.size || "Standard",

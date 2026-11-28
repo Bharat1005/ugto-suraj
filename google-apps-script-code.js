@@ -39,18 +39,19 @@ function doPost(e) {
       sheet.appendRow([
         "Lead ID", 
         "Timestamp (IST)", 
-        "Source Page URL", 
-        "Lead Type", 
+        "Page Name (કયા પેજ પરથી ફોર્મ ભર્યું)",
+        "Page URL (પેજ લિંક)", 
+        "Lead Type (ફોર્મનો પ્રકાર)", 
         "Product / Inquiry Topic", 
         "Size / Order ID", 
         "Customer Name", 
         "Phone Number", 
         "Email Address", 
-        "Consent (WhatsApp, SMS, Email)",
-        "Customer Message / Details"
+        "Customer Message / Details",
+        "Consent (WhatsApp, SMS, Email)"
       ]);
       // Format header row with Ugto Suraj Vermilion Red & White bold text
-      sheet.getRange(1, 1, 1, 11)
+      sheet.getRange(1, 1, 1, 12)
         .setFontWeight("bold")
         .setBackground("#BF3B2C")
         .setFontColor("#FFFFFF")
@@ -69,10 +70,11 @@ function doPost(e) {
       data = e.parameter;
     }
     
-    // Append the lead row into the sheet
+    // Append the lead row into the sheet with exact Page Name
     sheet.appendRow([
       data.id || ("LEAD-" + Math.floor(100000 + Math.random() * 900000)),
       data.timestamp || new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
+      data.pageName || data.sourcePage || "Website",
       data.pageUrl || "",
       data.leadType || "Contact Inquiry",
       data.productName || "",
@@ -80,8 +82,8 @@ function doPost(e) {
       data.name || "",
       data.phone || "",
       data.email || "",
-      data.consent || (data.marketingConsent ? "Yes (WhatsApp, SMS, Email)" : "No"),
-      data.message || ""
+      data.message || "",
+      data.consent || (data.marketingConsent ? "Yes (WhatsApp, SMS, Email)" : "No")
     ]);
     
     return ContentService.createTextOutput(JSON.stringify({ 

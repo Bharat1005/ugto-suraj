@@ -102,6 +102,7 @@ export default function NotifyMeModal({
         message: formData.note 
           ? `Note: ${formData.note} | Consent: ${formData.marketingConsent ? 'WhatsApp/SMS/Email Opted In' : 'Opted Out'}` 
           : `Reserved Size: ${formData.size} | Consent: ${formData.marketingConsent ? 'WhatsApp/SMS/Email Opted In' : 'Opted Out'}`,
+        pageName: `Product Page: ${product.name} (${product.id})`,
         pageUrl: window.location.href,
         sourcePage: window.location.pathname
       });

@@ -188,6 +188,7 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
         phone: fullPhone,
         email: formData.email.trim(),
         message: `${formData.queryType}: ${formData.message.trim()}${formData.orderId ? ` | Order ID: ${formData.orderId}` : ''}`,
+        pageName: "Contact Us Page",
         pageUrl: window.location.href,
         sourcePage: window.location.pathname
       });

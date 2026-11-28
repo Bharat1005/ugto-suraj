@@ -78,6 +78,7 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
           phone: "N/A",
           email: vipEmail.trim(),
           message: "Subscribed to VIP early drop alerts & private previews",
+          pageName: "Home Page (VIP Inner Circle)",
           pageUrl: typeof window !== 'undefined' ? window.location.href : '',
           sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/'
         });
