@@ -5,7 +5,6 @@ import {
   Mail, 
   MessageSquare, 
   Clock, 
-  ChevronRight, 
   CheckCircle2, 
   Sparkles, 
   ShieldCheck, 
@@ -86,53 +85,6 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
     name: c.name,
     flag: c.flag
   }));
-
-  const offlineExhibitions = [
-    {
-      id: 1,
-      city: "Ahmedabad",
-      dates: "05 - 06",
-      month: "DECEMBER",
-      timing: "10:00 AM – 8:00 PM",
-      venue: "Courtyard by Marriott, Ramdevnagar",
-      state: "Gujarat",
-      image: "/hero-fashion.jpg",
-      note: "Exclusive Indian Streetwear Atelier showcase with live block print demo."
-    },
-    {
-      id: 2,
-      city: "Mumbai",
-      dates: "12 - 13",
-      month: "DECEMBER",
-      timing: "10:00 AM – 8:30 PM",
-      venue: "The Canvas Atelier, Kala Ghoda Arts Precinct",
-      state: "Maharashtra",
-      image: "/story-craft.jpg",
-      note: "Full runway drop: Solar Mandala, Ajrakh crests, and oversized drape fits."
-    },
-    {
-      id: 3,
-      city: "Delhi NCR",
-      dates: "19 - 20",
-      month: "DECEMBER",
-      timing: "10:00 AM – 8:00 PM",
-      venue: "India Habitat Centre, Lodhi Road",
-      state: "New Delhi",
-      image: "/story-journey.jpg",
-      note: "Special winter heavyweight combed cotton collection preview."
-    },
-    {
-      id: 4,
-      city: "Bengaluru",
-      dates: "26 - 27",
-      month: "DECEMBER",
-      timing: "10:00 AM – 8:00 PM",
-      venue: "Bangalore International Centre, Domlur",
-      state: "Karnataka",
-      image: "/story-founder.jpg",
-      note: "Meet our artisan collective & experience 100% pure combed cotton fabrics."
-    }
-  ];
 
   const faqs = [
     {
@@ -727,90 +679,6 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
               </div>
             )}
 
-          </div>
-
-        </div>
-
-        {/* ======================================================== */}
-        {/* SECTION: SHOP OUR PRODUCTS OFFLINE (Farida Gupta Pop-Up Exhibition Reel) */}
-        {/* ======================================================== */}
-        <div className="mt-24 sm:mt-32 pt-16 border-t border-neutral-200/80">
-          
-          <div className="text-center max-w-2xl mx-auto mb-12">
-            <span className="text-xs uppercase font-bold tracking-[0.25em] text-[#BF3B2C] block mb-2">
-              Pop-Up Exhibitions
-            </span>
-            <h2 className="font-serif text-3xl sm:text-4xl text-neutral-900 font-normal">
-              Experience Ugto Suraj Offline
-            </h2>
-            <p className="mt-3 text-xs sm:text-sm text-neutral-600 font-light leading-relaxed">
-              Experience the world of Ugto Suraj brought to life in an exclusive single-brand cultural streetwear exhibition. Touch the 100% pure combed cotton fabrics, inspect high-density archival prints, and get custom sizing advice from our designers.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {offlineExhibitions.map((ex) => (
-              <div 
-                key={ex.id}
-                className="group bg-white border border-neutral-200/80 overflow-hidden shadow-xs hover:shadow-md transition-all duration-300 flex flex-col"
-              >
-                {/* Image */}
-                <div className="relative h-48 overflow-hidden bg-neutral-100">
-                  <img
-                    src={ex.image}
-                    alt={ex.city}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                    loading="lazy"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                  <span className="absolute bottom-2.5 left-3 text-white text-xs font-semibold uppercase tracking-wider font-mono">
-                    {ex.state}
-                  </span>
-                </div>
-
-                {/* Content Panel */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
-                  <div className="space-y-2.5">
-                    {/* Date Badge */}
-                    <div className="flex items-center gap-2 pb-2 border-b border-neutral-100">
-                      <span className="font-serif text-xl font-bold text-[#BF3B2C] leading-none">
-                        {ex.dates}
-                      </span>
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-neutral-500 font-sans">
-                        {ex.month}
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3 className="font-serif text-lg font-medium text-neutral-900">
-                        {ex.city}
-                      </h3>
-                      <p className="text-[11px] font-mono text-[#DEAF5D] mt-0.5">
-                        {ex.timing}
-                      </p>
-                      <p className="text-xs text-neutral-600 mt-1 line-clamp-2">
-                        {ex.venue}
-                      </p>
-                    </div>
-
-                    <p className="text-[11px] text-neutral-500 font-light italic">
-                      {ex.note}
-                    </p>
-                  </div>
-
-                  <div className="pt-4 mt-3 border-t border-neutral-100">
-                    <a
-                      href={`mailto:ugtosuraj@gmail.com?subject=Exhibition%20RSVP%20-%20${encodeURIComponent(ex.city)}`}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#BF3B2C] hover:text-[#992E22] transition-colors"
-                    >
-                      <span>RSVP for Guest List</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-
-              </div>
-            ))}
           </div>
 
         </div>
