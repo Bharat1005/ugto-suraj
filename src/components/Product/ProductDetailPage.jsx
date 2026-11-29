@@ -322,40 +322,6 @@ export default function ProductDetailPage({
               </p>
             </div>
 
-            {/* PINCODE ESTIMATOR */}
-            <div className="border border-neutral-200 bg-white p-4 rounded-sm space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold tracking-wider text-neutral-800 uppercase">
-                <Truck className="w-4 h-4 text-[#BF3B2C]" />
-                <span>Estimate Delivery & COD Availability</span>
-              </div>
-              <form onSubmit={handleCheckPincode} className="flex gap-2">
-                <input
-                  type="text"
-                  maxLength={6}
-                  placeholder="Enter 6-digit Pincode (e.g. 380001)"
-                  value={pincode}
-                  onChange={(e) => setPincode(e.target.value.replace(/\D/g, ''))}
-                  className="flex-1 text-xs border border-neutral-300 px-3 py-2 rounded-sm focus:outline-none focus:border-[#BF3B2C]"
-                />
-                <button
-                  type="submit"
-                  disabled={pincode.length !== 6 || isCheckingPin}
-                  className="px-4 py-2 bg-neutral-900 disabled:bg-neutral-300 text-white text-xs font-bold uppercase rounded-sm transition-colors"
-                >
-                  {isCheckingPin ? "Checking..." : "Check"}
-                </button>
-              </form>
-              {pincodeResult && (
-                <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded text-xs text-emerald-800 space-y-1">
-                  <div className="font-bold flex items-center gap-1.5">
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span>{pincodeResult.deliveryDate}</span>
-                  </div>
-                  <p className="text-[11px] text-emerald-700">{pincodeResult.shippingText}</p>
-                </div>
-              )}
-            </div>
-
             {/* TRUST BADGES */}
             <div className="grid grid-cols-3 gap-2 pt-2 border-t border-neutral-200 text-center">
               <div className="p-2.5 bg-white border border-neutral-100 rounded-sm">
