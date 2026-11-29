@@ -276,7 +276,7 @@ export default function Footer({ onNavigate }) {
 
         {/* Bottom Bar: Copyright & Brand Legal Notice */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-white/70 text-[11px] gap-3">
-          <p>© {new Date().getFullYear()} UGTO SURAJ India. All Rights Reserved.</p>
+          <p>© {new Date().getFullYear()} UGTO SURAJ · BAVN Enterprises. All Rights Reserved.</p>
           <div className="flex gap-4 text-white/80">
             <a href="/pages/contact" onClick={(e) => handleNav(e, 'contact')} className="hover:text-white transition-colors">Privacy Policy</a>
             <span>•</span>

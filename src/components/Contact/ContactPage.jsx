@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { 
   MapPin, 
+  Building2,
+  Factory,
   Phone, 
   Mail, 
   MessageSquare, 
@@ -267,22 +269,51 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
             {/* 1. Official Headquarters & Contact Info */}
             <div className="bg-white rounded-xl p-6 sm:p-7 border border-neutral-200/90 shadow-sm space-y-5">
               
-              {/* Headquarters & Design Atelier */}
+              {/* Corporate Headquarters */}
               <div className="flex items-start gap-3.5">
                 <div className="w-10 h-10 rounded-lg bg-[#FAF4EB] border border-[#DEAF5D]/30 flex items-center justify-center text-[#BF3B2C] shrink-0 mt-0.5">
-                  <MapPin className="w-5 h-5 stroke-[1.6]" />
+                  <Building2 className="w-5 h-5 stroke-[1.6]" />
                 </div>
                 <div className="space-y-1">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-[#BF3B2C] block">
-                    Headquarters & Design Atelier
+                    Corporate Headquarters
                   </span>
                   <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed font-light">
-                    <strong className="font-medium text-neutral-900 block">UGTO SURAJ Cultural Apparel Pvt. Ltd.</strong>
-                    Sun Temple Heritage Quarter, Sarkhej Highway,<br />
-                    Ahmedabad, Gujarat – 380015, India
+                    <strong className="font-semibold text-neutral-900 block text-sm">BAVN Enterprises</strong>
+                    <span className="text-neutral-500 font-mono text-[11px] block mb-0.5">Brand: UGTO SURAJ (ઊગતો સૂરજ)</span>
+                    GIFT City, Gandhinagar,<br />
+                    Gujarat – 382355, India
                   </div>
                   <a 
-                    href="https://maps.google.com/?q=Ahmedabad+Gujarat" 
+                    href="https://maps.google.com/?q=GIFT+City+Gandhinagar+Gujarat" 
+                    target="_blank" 
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] text-[#BF3B2C] hover:underline font-medium mt-1"
+                  >
+                    <span>View Location on Map</span>
+                    <ExternalLink className="w-3 h-3" />
+                  </a>
+                </div>
+              </div>
+
+              <div className="h-px bg-neutral-100" />
+
+              {/* Manufacturing & Craft Atelier Unit */}
+              <div className="flex items-start gap-3.5">
+                <div className="w-10 h-10 rounded-lg bg-[#FAF4EB] border border-[#DEAF5D]/30 flex items-center justify-center text-[#BF3B2C] shrink-0 mt-0.5">
+                  <Factory className="w-5 h-5 stroke-[1.6]" />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#BF3B2C] block">
+                    Manufacturing & Craft Atelier Unit
+                  </span>
+                  <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed font-light">
+                    <strong className="font-semibold text-neutral-900 block">BAVN Enterprises — Production Works</strong>
+                    Changodar Industrial Zone, Ahmedabad,<br />
+                    Gujarat – 382213, India
+                  </div>
+                  <a 
+                    href="https://maps.google.com/?q=Changodar+Ahmedabad+Gujarat" 
                     target="_blank" 
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-[11px] text-[#BF3B2C] hover:underline font-medium mt-1"
