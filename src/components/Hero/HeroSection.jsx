@@ -5,12 +5,6 @@ import { productsData } from '../../data/productsData';
 import { submitLeadToGoogleSheets } from '../../utils/googleSheetsService';
 
 export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }) {
-  // Video and Slide State matching the user reference screenshot
-  const [currentSlide, setCurrentSlide] = useState(0); // 0 = Video, 1 = Lookbook
-  const [isPlaying, setIsPlaying] = useState(true);
-  const [isMuted, setIsMuted] = useState(true);
-  const videoRef = useRef(null);
-
   // Interactive Modals
   const [isJourneyDrawerOpen, setIsJourneyDrawerOpen] = useState(false);
   const [vipEmail, setVipEmail] = useState('');
@@ -78,34 +72,21 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
       {/* 1. CINEMATIC VIDEO HERO SECTION (1080p Real Photoshoot Loop) */}
       <section className="relative w-full h-[92vh] min-h-[600px] max-h-[960px] overflow-hidden bg-black flex items-center justify-center">
 
-        {/* Background Slide 0: Real Cinematic Shoot Video */}
-        {currentSlide === 0 ? (
-          <div className="absolute inset-0 w-full h-full overflow-hidden">
-            <video
-              ref={videoRef}
-              src="/hero-video.mp4"
-              autoPlay
-              loop
-              muted={isMuted}
-              playsInline
-              className="w-full h-full object-cover object-center filter brightness-[0.88] contrast-[1.03]"
-            />
-            {/* Cinematic Film Vignette & Shadow Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/45 pointer-events-none" />
-          </div>
-        ) : (
-          /* Background Slide 1: Editorial Model Lookbook Image */
-          <div className="absolute inset-0 w-full h-full overflow-hidden animate-fadeIn">
+        {/* Panoramic Brand Editorial Banner */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
+          <picture>
+            <source srcSet="/hero-banner.webp" type="image/webp" />
             <img
-              src="/hero-fashion.jpg"
-              alt="UGTO SURAJ Editorial Lookbook"
+              src="/hero-banner.jpg"
+              alt="UGTO SURAJ Cultural Streetwear Editorial Banner"
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-top filter brightness-[0.82]"
+              className="w-full h-full object-cover object-center filter brightness-[0.88] contrast-[1.04]"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/50 pointer-events-none" />
-          </div>
-        )}
+          </picture>
+          {/* Cinematic Film Vignette & Shadow Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/50 pointer-events-none" />
+        </div>
 
         {/* Center Content Box */}
         <div className="relative z-10 max-w-4xl mx-auto px-6 text-center text-white mt-16 sm:mt-24">
