@@ -171,18 +171,6 @@ export default function ProductDetailPage({
             {/* Main Stage Image Viewer */}
             <div className="flex-1 relative bg-white border border-neutral-200 rounded-sm overflow-hidden group">
               
-              {/* Badges Overlay */}
-              <div className="absolute top-4 left-4 z-10 flex flex-col gap-1.5 items-start pointer-events-none">
-                {product.badge && (
-                  <span className="text-[11px] font-bold tracking-widest uppercase px-2.5 py-1 bg-black text-white rounded-xs shadow-md">
-                    {product.badge}
-                  </span>
-                )}
-                <span className="text-[10px] font-bold tracking-wider uppercase px-2 py-0.5 bg-[#FAF4EB] text-[#BF3B2C] border border-[#DEAF5D]/60 rounded-xs shadow-xs">
-                  {product.world}
-                </span>
-              </div>
-
               {/* Fullscreen Zoom Trigger Button */}
               <button
                 onClick={() => setIsZoomModalOpen(true)}
