@@ -69,8 +69,8 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
 
   return (
     <div className="bg-white">
-      {/* 1. CINEMATIC VIDEO HERO SECTION (1080p Real Photoshoot Loop) */}
-      <section className="relative w-full h-[92vh] min-h-[600px] max-h-[960px] overflow-hidden bg-black flex items-center justify-center">
+      {/* 1. CINEMATIC HERO BANNER SECTION (Panoramic High-Res Campaign) */}
+      <section className="relative w-full h-[62vh] min-h-[440px] max-h-[680px] sm:min-h-[480px] lg:h-[68vh] overflow-hidden bg-[#141210] flex items-center justify-center">
 
         {/* Panoramic Brand Editorial Banner */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
@@ -81,11 +81,11 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
               alt="UGTO SURAJ Cultural Streetwear Editorial Banner"
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-center filter brightness-[0.88] contrast-[1.04]"
+              className="w-full h-full object-cover object-[center_32%]"
             />
           </picture>
-          {/* Cinematic Film Vignette & Shadow Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/50 pointer-events-none" />
+          {/* Subtle Contrast Gradient for perfect text legibility while keeping image crisp */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/35 pointer-events-none" />
         </div>
 
         {/* Center Content Box */}
