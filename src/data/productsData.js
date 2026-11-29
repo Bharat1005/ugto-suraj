@@ -20,15 +20,15 @@ export const productsData = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
     stockCount: 8,
-    frontImage: "/products/d1/front.jpg",
-    backImage: "/products/d1/back.jpg",
-    sideImage: "/products/d1/side.jpg",
-    backWalkImage: "/products/d1/walk.jpg",
+    frontImage: "/products/d1/front.webp",
+    backImage: "/products/d1/back.webp",
+    sideImage: "/products/d1/side.webp",
+    backWalkImage: "/products/d1/walk.webp",
     gallery: [
-      { id: "front", label: "Front Model Studio Shot", url: "/products/d1/front.jpg", type: "photo" },
-      { id: "back", label: "Back Spine Placement View", url: "/products/d1/back.jpg", type: "photo" },
-      { id: "side", label: "Side Profile & Sleeve Cuff", url: "/products/d1/side.jpg", type: "photo" },
-      { id: "walk", label: "Full Motion Streetwear View", url: "/products/d1/walk.jpg", type: "photo" }
+      { id: "front", label: "Front Model Studio Shot", url: "/products/d1/front.webp", type: "photo" },
+      { id: "back", label: "Back Spine Placement View", url: "/products/d1/back.webp", type: "photo" },
+      { id: "side", label: "Side Profile & Sleeve Cuff", url: "/products/d1/side.webp", type: "photo" },
+      { id: "walk", label: "Full Motion Streetwear View", url: "/products/d1/walk.webp", type: "photo" }
     ],
     artworks: [
       { name: "Chest Area Print", placement: "Front Chest Star", file: "/brand-artwork/t1/chest area.png" },
@@ -80,21 +80,21 @@ export const productsData = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
     stockCount: 10,
-    frontImage: "/products/d2/front.png",
-    backImage: "/products/d2/back.png",
-    sideImage: "/products/d2/side.png",
-    backWalkImage: "/products/d2/walk.png",
+    frontImage: "/products/d2/front.webp",
+    backImage: "/products/d2/back.webp",
+    sideImage: "/products/d2/side.webp",
+    backWalkImage: "/products/d2/walk.webp",
     gallery: [
-      { id: "front", label: "Front Model Studio Shot", url: "/products/d2/front.png", type: "photo" },
-      { id: "back", label: "Back Solar Medallion Placement", url: "/products/d2/back.png", type: "photo" },
-      { id: "side", label: "Side Profile & Sleeve Cuff", url: "/products/d2/side.png", type: "photo" },
-      { id: "walk", label: "Full Motion Streetwear View", url: "/products/d2/walk.png", type: "photo" },
-      { id: "back-walk", label: "Back Motion Streetwear View", url: "/products/d2/back-walk.png", type: "photo" }
+      { id: "front", label: "Front Model Studio Shot", url: "/products/d2/front.webp", type: "photo" },
+      { id: "back", label: "Back Solar Medallion Placement", url: "/products/d2/back.webp", type: "photo" },
+      { id: "side", label: "Side Profile & Sleeve Cuff", url: "/products/d2/side.webp", type: "photo" },
+      { id: "walk", label: "Full Motion Streetwear View", url: "/products/d2/walk.webp", type: "photo" },
+      { id: "back-walk", label: "Back Motion Streetwear View", url: "/products/d2/back-walk.webp", type: "photo" }
     ],
     artworks: [
-      { name: "Lower Waist Sun Arc", placement: "Sweeping Waist Mandala", file: "/products/d2/front.png" },
-      { name: "Upper Back Solar Star", placement: "Nape Heritage Medallion", file: "/products/d2/back.png" },
-      { name: "Sleeve Geometric Band", placement: "Arm Sleeve Border", file: "/products/d2/side.png" }
+      { name: "Lower Waist Sun Arc", placement: "Sweeping Waist Mandala", file: "/products/d2/front.webp" },
+      { name: "Upper Back Solar Star", placement: "Nape Heritage Medallion", file: "/products/d2/back.webp" },
+      { name: "Sleeve Geometric Band", placement: "Arm Sleeve Border", file: "/products/d2/side.webp" }
     ],
     story: {
       title: "The Desert Sun Arc & Ajrakh Mandala",
@@ -139,19 +139,19 @@ export const productsData = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
     stockCount: 12,
-    frontImage: "/products/d3/front.png",
-    backImage: "/products/d3/back.png",
-    sideImage: "/products/d3/side.png",
-    backWalkImage: "/products/d3/walk.png",
+    frontImage: "/products/d3/front.webp",
+    backImage: "/products/d3/back.webp",
+    sideImage: "/products/d3/side.webp",
+    backWalkImage: "/products/d3/walk.webp",
     gallery: [
-      { id: "front", label: "Front Portrait View", url: "/products/d3/front.png", type: "photo" },
-      { id: "back", label: "Back Graphic Placement", url: "/products/d3/back.png", type: "photo" },
-      { id: "side", label: "Side Profile View", url: "/products/d3/side.png", type: "photo" },
-      { id: "walk", label: "Street Movement Shot", url: "/products/d3/walk.png", type: "photo" }
+      { id: "front", label: "Front Portrait View", url: "/products/d3/front.webp", type: "photo" },
+      { id: "back", label: "Back Graphic Placement", url: "/products/d3/back.webp", type: "photo" },
+      { id: "side", label: "Side Profile View", url: "/products/d3/side.webp", type: "photo" },
+      { id: "walk", label: "Street Movement Shot", url: "/products/d3/walk.webp", type: "photo" }
     ],
     artworks: [
-      { name: "Veer Hanuman Temple Art", placement: "Front Statement Chest", file: "/products/d3/front.png" },
-      { name: "Sacred Script Motif", placement: "Back Upper Yoke", file: "/products/d3/back.png" }
+      { name: "Veer Hanuman Temple Art", placement: "Front Statement Chest", file: "/products/d3/front.webp" },
+      { name: "Sacred Script Motif", placement: "Back Upper Yoke", file: "/products/d3/back.webp" }
     ],
     story: {
       title: "Strength, Devotion & Ancient Lineage",
@@ -194,19 +194,19 @@ export const productsData = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
     stockCount: 10,
-    frontImage: "/products/d4/front.png",
-    backImage: "/products/d4/back.png",
-    sideImage: "/products/d4/side.png",
-    backWalkImage: "/products/d4/walk.png",
+    frontImage: "/products/d4/front.webp",
+    backImage: "/products/d4/back.webp",
+    sideImage: "/products/d4/side.webp",
+    backWalkImage: "/products/d4/walk.webp",
     gallery: [
-      { id: "front", label: "Front Editorial Shot", url: "/products/d4/front.png", type: "photo" },
-      { id: "back", label: "Back Statement Print", url: "/products/d4/back.png", type: "photo" },
-      { id: "side", label: "Side Profile Look", url: "/products/d4/side.png", type: "photo" },
-      { id: "walk", label: "Street Movement Shot", url: "/products/d4/walk.png", type: "photo" }
+      { id: "front", label: "Front Editorial Shot", url: "/products/d4/front.webp", type: "photo" },
+      { id: "back", label: "Back Statement Print", url: "/products/d4/back.webp", type: "photo" },
+      { id: "side", label: "Side Profile Look", url: "/products/d4/side.webp", type: "photo" },
+      { id: "walk", label: "Street Movement Shot", url: "/products/d4/walk.webp", type: "photo" }
     ],
     artworks: [
-      { name: "Folk Art Floral Sun", placement: "Front Center Art", file: "/products/d4/front.png" },
-      { name: "Village Rangoli Back Art", placement: "Full Back Canvas", file: "/products/d4/back.png" }
+      { name: "Folk Art Floral Sun", placement: "Front Center Art", file: "/products/d4/front.webp" },
+      { name: "Village Rangoli Back Art", placement: "Full Back Canvas", file: "/products/d4/back.webp" }
     ],
     story: {
       title: "Village Mud Walls & Morning Rangoli",

@@ -161,6 +161,8 @@ export default function ProductDetailPage({
                     <img
                       src={item.url}
                       alt={item.label}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover object-top"
                     />
                   </button>
@@ -188,6 +190,8 @@ export default function ProductDetailPage({
                 <img
                   src={currentMedia.url}
                   alt={currentMedia.label}
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-102"
                 />
               </div>
@@ -466,6 +470,8 @@ export default function ProductDetailPage({
                   <img
                     src={rel.frontImage}
                     alt={rel.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute top-3 left-3">

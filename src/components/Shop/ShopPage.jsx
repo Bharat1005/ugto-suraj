@@ -379,6 +379,7 @@ export default function ShopPage({
                           alt={product.name}
                           className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                           loading="lazy"
+                          decoding="async"
                         />
 
                         {/* Secondary Back Image on Hover */}
@@ -388,6 +389,7 @@ export default function ShopPage({
                             alt={`${product.name} - Back View`}
                             className="absolute inset-0 w-full h-full object-cover object-top opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out scale-100 group-hover:scale-105 pointer-events-none"
                             loading="lazy"
+                            decoding="async"
                           />
                         )}
                       </div>

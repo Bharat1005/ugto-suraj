@@ -99,6 +99,8 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
             <img
               src="/hero-fashion.jpg"
               alt="UGTO SURAJ Editorial Lookbook"
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-cover object-top filter brightness-[0.82]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/50 pointer-events-none" />
@@ -182,6 +184,7 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
                     alt={p.name}
                     className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                     loading="lazy"
+                    decoding="async"
                   />
 
                   {/* Secondary Back Image Revealed on Hover */}
@@ -191,6 +194,7 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
                       alt={`${p.name} - Back View`}
                       className="absolute inset-0 w-full h-full object-cover object-top opacity-0 group-hover:opacity-100 transition-all duration-700 ease-out scale-100 group-hover:scale-105 pointer-events-none"
                       loading="lazy"
+                      decoding="async"
                     />
                   )}
 
