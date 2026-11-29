@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { ArrowRight, ShieldCheck, Leaf, Award, Check, Shirt, X, Play, Pause, Volume2, VolumeX, Sparkles, Compass, HeartHandshake, Eye, RotateCw, Layers, ExternalLink } from 'lucide-react';
+import { ArrowRight, ShieldCheck, Leaf, Award, Check, Shirt, X, Sparkles, Compass, HeartHandshake, Eye, RotateCw, Layers, ExternalLink } from 'lucide-react';
 import { threeWorldsData } from '../../data/navigationData';
 import { productsData } from '../../data/productsData';
 import { submitLeadToGoogleSheets } from '../../utils/googleSheetsService';
@@ -15,25 +15,6 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
   const [isJourneyDrawerOpen, setIsJourneyDrawerOpen] = useState(false);
   const [vipEmail, setVipEmail] = useState('');
   const [vipSuccess, setVipSuccess] = useState(false);
-
-  // Toggle Video Play/Pause
-  const togglePlay = () => {
-    if (videoRef.current) {
-      if (isPlaying) {
-        videoRef.current.pause();
-      } else {
-        videoRef.current.play();
-      }
-      setIsPlaying(!isPlaying);
-    }
-  };
-
-  const toggleSound = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
-  };
 
   // 4 Brand Categories matching User Reference Image
   const brandCategories = [
@@ -157,49 +138,6 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
               OUR STORY &rarr;
             </button>
           </div>
-        </div>
-
-        {/* Bottom Right Slide Indicators & Play/Pause Controls */}
-        <div className="absolute bottom-6 right-6 sm:bottom-8 sm:right-8 z-20 flex items-center space-x-3 bg-black/40 backdrop-blur-xs px-3 py-1.5 rounded-full border border-white/20">
-          <button
-            onClick={() => setCurrentSlide(0)}
-            className={`w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${currentSlide === 0 ? 'bg-white scale-110 ring-2 ring-white/50' : 'bg-white/40 hover:bg-white/70'
-              }`}
-            title="Cinematic Reel Video"
-            aria-label="Video Slide"
-          />
-
-          <button
-            onClick={() => setCurrentSlide(1)}
-            className={`w-2.5 h-2.5 rounded-full transition-all cursor-pointer ${currentSlide === 1 ? 'bg-white scale-110 ring-2 ring-white/50' : 'bg-white/40 hover:bg-white/70'
-              }`}
-            title="Editorial Photo Shoot"
-            aria-label="Editorial Photo Slide"
-          />
-
-          <span className="w-[1px] h-3 bg-white/30" />
-
-          {currentSlide === 0 && (
-            <button
-              onClick={togglePlay}
-              className="text-white/80 hover:text-white p-0.5 transition-colors cursor-pointer"
-              title={isPlaying ? "Pause Video" : "Play Video"}
-              aria-label="Toggle Play Pause"
-            >
-              {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-            </button>
-          )}
-
-          {currentSlide === 0 && (
-            <button
-              onClick={toggleSound}
-              className="text-white/80 hover:text-white p-0.5 transition-colors cursor-pointer"
-              title={isMuted ? "Unmute Audio" : "Mute Audio"}
-              aria-label="Toggle Sound"
-            >
-              {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-            </button>
-          )}
         </div>
 
       </section>
