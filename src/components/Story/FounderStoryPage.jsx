@@ -138,7 +138,7 @@ export default function FounderStoryPage({ onNavigate, onNavigateHome }) {
               </p>
 
               <p className="text-sm sm:text-base leading-relaxed font-light">
-                We realized our connection to India's artistic legacy wasn’t simply nostalgia; it was a calling to bring it back into the light. But not as delicate costume wear or ethnic garments reserved only for weddings. India’s oldest art deserved to walk the streets every single day — bold, raw, unapologetic, and reimagined for contemporary streetwear.
+                We realized our connection to India's artistic legacy wasn’t simply nostalgia; it was a calling to bring it back into the light. But not as delicate costume wear or ethnic garments reserved only for weddings. India’s oldest art deserved to walk the streets every single day - bold, raw, unapologetic, and reimagined for contemporary streetwear.
               </p>
 
               {/* Signature & Seal Block */}
@@ -323,7 +323,7 @@ export default function FounderStoryPage({ onNavigate, onNavigateHome }) {
                 We worked side-by-side with them, learning how mineral pigments bond to long-staple cotton, how the humidity of Gujarat's dawn light affects screen tension, and how ancient temple mandala placements can be translated onto modern drop-shoulder tees without losing their sacred essence.
               </p>
               <p>
-                Day by day, the artisan collective grew — not just in numbers, but in pride. The artisans weren't treated as outsourced vendors; they became co-creators of Ugto Suraj, receiving fair wages, dignified working conditions, and the recognition they rightfully deserved.
+                Day by day, the artisan collective grew - not just in numbers, but in pride. The artisans weren't treated as outsourced vendors; they became co-creators of Ugto Suraj, receiving fair wages, dignified working conditions, and the recognition they rightfully deserved.
               </p>
             </div>
 
@@ -367,7 +367,7 @@ export default function FounderStoryPage({ onNavigate, onNavigateHome }) {
                 "There comes a point in every creator’s life when the art demands its own space."
               </h3>
               <p className="text-xs sm:text-sm text-white/90 leading-relaxed font-light mt-6 max-w-2xl mx-auto">
-                For years, commercial brands treated Indian art as a fleeting seasonal gimmick. We realised that if we truly wanted the craft and the artisans to shine, we needed to build Ugto Suraj — unfiltered, unrestricted, and completely honest to its roots. A brand that values people before product, intention before scale, and authentic cultural legacy above all else.
+                For years, commercial brands treated Indian art as a fleeting seasonal gimmick. We realised that if we truly wanted the craft and the artisans to shine, we needed to build Ugto Suraj - unfiltered, unrestricted, and completely honest to its roots. A brand that values people before product, intention before scale, and authentic cultural legacy above all else.
               </p>
               <div className="mt-6 pt-6 border-t border-white/20 inline-flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#DEAF5D]" />
@@ -502,7 +502,7 @@ export default function FounderStoryPage({ onNavigate, onNavigateHome }) {
                 Solar Dawn Vision
               </span>
               <p className="text-xs text-neutral-600 leading-relaxed font-light">
-                Ugto Suraj means "the rising sun" — carrying India's oldest stories forward into every new morning.
+                Ugto Suraj means "the rising sun" - carrying India's oldest stories forward into every new morning.
               </p>
             </div>
 
@@ -524,7 +524,7 @@ export default function FounderStoryPage({ onNavigate, onNavigateHome }) {
               Craftsmanship is not a trend, it is a legacy.
             </h3>
             <p className="font-serif text-sm sm:text-base text-[#DEAF5D] italic">
-              "જૂની કળા, નવી સવાર — Old art, new morning."
+              "જૂની કળા, નવી સવાર - Old art, new morning."
             </p>
             <div className="pt-4">
               <button

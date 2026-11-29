@@ -60,7 +60,7 @@ export default function Navbar({
                 if (onNavigate) onNavigate('home');
               }}
               className="flex items-center gap-3.5 group focus:outline-none py-1 cursor-pointer"
-              title="UGTO SURAJ — Old art, new morning."
+              title="UGTO SURAJ - Old art, new morning."
             >
               <div className="relative flex items-center justify-center">
                 <img

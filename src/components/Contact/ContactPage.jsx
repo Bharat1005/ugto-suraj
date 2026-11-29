@@ -282,7 +282,7 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
                     <strong className="font-semibold text-neutral-900 block text-sm">BAVN Enterprises</strong>
                     <span className="text-neutral-500 font-mono text-[11px] block mb-0.5">Brand: UGTO SURAJ (ઊગતો સૂરજ)</span>
                     GIFT City, Gandhinagar,<br />
-                    Gujarat – 382355, India
+                    Gujarat - 382355, India
                   </div>
                   <a 
                     href="https://maps.google.com/?q=GIFT+City+Gandhinagar+Gujarat" 
@@ -308,9 +308,9 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
                     Manufacturing & Craft Atelier Unit
                   </span>
                   <div className="text-xs sm:text-sm text-neutral-700 leading-relaxed font-light">
-                    <strong className="font-semibold text-neutral-900 block">BAVN Enterprises — Production Works</strong>
+                    <strong className="font-semibold text-neutral-900 block">BAVN Enterprises - Production Works</strong>
                     Changodar Industrial Zone, Ahmedabad,<br />
-                    Gujarat – 382213, India
+                    Gujarat - 382213, India
                   </div>
                   <a 
                     href="https://maps.google.com/?q=Changodar+Ahmedabad+Gujarat" 
@@ -359,7 +359,7 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-neutral-700">
                 <div className="flex items-center gap-2">
                   <Clock className="w-4 h-4 text-[#BF3B2C] shrink-0" />
-                  <span>24–48h Ticket Resolution</span>
+                  <span>24-48h Ticket Resolution</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-[#DEAF5D] shrink-0" />
