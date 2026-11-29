@@ -245,23 +245,18 @@ export default function NotifyMeModal({
             <form onSubmit={handleSubmit} noValidate className="space-y-4">
               
               {/* Product Preview Card */}
-              <div className="flex items-center gap-3.5 p-3 bg-[#FCFAF7] border border-neutral-200">
-                <img
-                  src={product.frontImage}
-                  alt={product.name}
-                  className="w-14 h-18 object-cover rounded-none bg-neutral-200 shrink-0"
-                />
-                <div className="min-w-0 flex-1">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#BF3B2C] font-semibold block">
-                    {product.themeWorld || 'Cultural Drop'}
-                  </span>
-                  <h4 className="font-serif text-sm font-medium text-neutral-900 truncate">
-                    {product.name}
-                  </h4>
-                  <p className="text-[11px] text-neutral-500 font-light truncate mt-0.5">
+              <div className="p-3.5 bg-[#FCFAF7] border border-neutral-200">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#BF3B2C] font-semibold block mb-0.5">
+                  {product.themeWorld || 'Cultural Drop'}
+                </span>
+                <h4 className="font-serif text-sm sm:text-base font-medium text-neutral-900 truncate">
+                  {product.name}
+                </h4>
+                <div className="flex items-center justify-between gap-2 mt-1.5 pt-1.5 border-t border-neutral-200/60">
+                  <p className="text-[11px] text-neutral-500 font-light truncate">
                     {product.craft}
                   </p>
-                  <span className="inline-block mt-1 text-[10px] bg-[#DEAF5D]/20 text-[#8C6D23] px-2 py-0.5 font-semibold uppercase tracking-wider">
+                  <span className="shrink-0 text-[10px] bg-[#DEAF5D]/20 text-[#8C6D23] px-2 py-0.5 font-semibold uppercase tracking-wider">
                     Opening Soon For Orders
                   </span>
                 </div>
