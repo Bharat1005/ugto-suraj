@@ -9,7 +9,6 @@ import {
   Sparkles,
   Eye,
   ArrowRight,
-  Star,
   ShoppingBag,
   ExternalLink,
   Grid3X3,
@@ -397,14 +396,9 @@ export default function ShopPage({
                       {/* Card Content */}
                       <div className="p-4 flex-1 flex flex-col justify-between">
                         <div>
-                          {/* Rating and Reviews */}
+                          {/* Product Code */}
                           <div className="flex items-center justify-between text-[11px] text-neutral-500 mb-1">
                             <span className="font-mono text-[10px] tracking-wider text-neutral-400">{product.code}</span>
-                            <div className="flex items-center gap-1 text-amber-600 font-semibold">
-                              <Star className="w-3 h-3 fill-amber-500 text-amber-500" />
-                              <span>{product.rating}</span>
-                              <span className="text-neutral-400">({product.reviewCount})</span>
-                            </div>
                           </div>
 
                           {/* Product Title */}
