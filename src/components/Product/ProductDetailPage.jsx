@@ -237,7 +237,7 @@ export default function ProductDetailPage({
             <div className="bg-[#FAF4EB]/70 p-4 rounded-sm border border-[#DEAF5D]/50 flex items-center justify-between">
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#BF3B2C] block">
-                  Limited Atelier Small Batch Drop
+                  Limited Cultural Atelier Drop
                 </span>
                 <span className="text-sm font-serif font-medium text-neutral-900 mt-0.5 block">
                   Exclusive Indian Cultural Streetwear Edition
