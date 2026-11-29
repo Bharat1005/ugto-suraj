@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { 
   ArrowLeft, 
-  Star, 
   Heart, 
   Share2, 
   ShieldCheck, 
@@ -18,7 +17,6 @@ import {
   Ruler, 
   ShoppingBag,
   ExternalLink,
-  Flame,
   Bell
 } from 'lucide-react';
 import { sizeGuideData, productsData } from '../../data/productsData';
@@ -238,23 +236,9 @@ export default function ProductDetailPage({
               </h1>
 
               {/* Craft Placement Summary */}
-              <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed">
+              <p className="text-xs sm:text-sm text-neutral-600 mt-2 leading-relaxed pb-4 border-b border-neutral-200">
                 {product.craft}
               </p>
-
-              {/* Rating & Social Proof */}
-              <div className="flex items-center gap-3 mt-3 pb-4 border-b border-neutral-200">
-                <div className="flex items-center gap-1 text-amber-500">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <span className="text-xs font-bold text-neutral-900">{product.rating}</span>
-                <span className="text-neutral-400 text-xs">•</span>
-                <span className="text-xs text-neutral-500 hover:text-neutral-800 cursor-pointer underline">
-                  {product.reviewCount} Verified Customer Reviews
-                </span>
-              </div>
             </div>
 
             {/* Exclusive Atelier Drop Notice (Replaces Price as requested) */}
@@ -314,12 +298,6 @@ export default function ProductDetailPage({
                     </button>
                   );
                 })}
-              </div>
-
-              {/* Low Stock Indicator */}
-              <div className="flex items-center gap-1.5 text-[11px] text-amber-700 mt-2 font-medium">
-                <Flame className="w-3.5 h-3.5 text-amber-600 fill-amber-600" />
-                <span>Only {product.stockCount || 5} units left in stock — hand-printed small batch run</span>
               </div>
             </div>
 
