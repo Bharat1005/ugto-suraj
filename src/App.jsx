@@ -127,7 +127,7 @@ function App() {
         title: "My Wishlist | UGTO SURAJ (ઊગતો સૂરજ)",
         description: "Your curated vault of Indian cultural streetwear, sacred geometry, and archival oversized silhouettes.",
         url: "https://ugtosuraj.com/wishlist",
-        image: "/hero-banner.jpg",
+        image: "/hero-campaign-banner.jpg",
         type: "website"
       });
       return;
@@ -190,7 +190,7 @@ function App() {
       title: "UGTO SURAJ (ઊગતો સૂરજ) | Authentic Indian Cultural Streetwear | Old Art, New Morning",
       description: "Ugto Suraj (ઊગતો સૂરજ) brings India's oldest folk art, temple architecture, and Vedic mythology into modern oversized streetwear. 100% pure combed cotton with high-density archival prints.",
       url: "https://ugtosuraj.com/",
-      image: "/hero-banner.jpg",
+      image: "/hero-campaign-banner.jpg",
       type: "website"
     });
   }, []);
@@ -253,7 +253,7 @@ function App() {
         title: "My Wishlist | UGTO SURAJ (ઊગતો સૂરજ)",
         description: "Your curated vault of Indian cultural streetwear, sacred geometry, and archival oversized silhouettes.",
         url: `https://ugtosuraj.com${url}`,
-        image: "/hero-banner.jpg",
+        image: "/hero-campaign-banner.jpg",
         type: "website"
       });
     } else if (targetView === 'shop') {
@@ -284,7 +284,7 @@ function App() {
         title: "UGTO SURAJ (ઊગતો સૂરજ) | Authentic Indian Cultural Streetwear | Old Art, New Morning",
         description: "Ugto Suraj (ઊગતો સૂરજ) brings India's oldest folk art, temple architecture, and Vedic mythology into modern oversized streetwear. 100% pure combed cotton with high-density archival prints.",
         url: "https://ugtosuraj.com/",
-        image: "/hero-banner.jpg",
+        image: "/hero-campaign-banner.jpg",
         type: "website"
       });
     }

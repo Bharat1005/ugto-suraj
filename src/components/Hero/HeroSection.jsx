@@ -70,53 +70,53 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
   return (
     <div className="bg-white">
       {/* 1. CINEMATIC HERO BANNER SECTION (Panoramic High-Res Campaign) */}
-      <section className="relative w-full h-[62vh] min-h-[440px] max-h-[680px] sm:min-h-[480px] lg:h-[68vh] overflow-hidden bg-[#141210] flex items-center justify-center">
+      <section className="relative w-full overflow-hidden bg-[#141210] flex items-center justify-center min-h-[340px] sm:min-h-[420px] md:min-h-[500px] lg:h-[68vh] max-h-[660px]">
 
         {/* Panoramic Brand Editorial Banner */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
           <picture>
-            <source srcSet="/hero-banner.webp" type="image/webp" />
+            <source srcSet="/hero-campaign-banner.webp?v=20261129_4k" type="image/webp" />
             <img
-              src="/hero-banner.jpg"
+              src="/hero-campaign-banner.jpg?v=20261129_4k"
               alt="UGTO SURAJ Cultural Streetwear Editorial Banner"
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-[center_32%]"
+              className="w-full h-full object-cover object-[center_30%]"
             />
           </picture>
           {/* Subtle Contrast Gradient for perfect text legibility while keeping image crisp */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/35 pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none" />
         </div>
 
         {/* Center Content Box */}
-        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center text-white mt-16 sm:mt-24">
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white py-10 sm:py-14">
 
           {/* Category Tag from Official Brochure */}
-          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#DEAF5D] block mb-3 drop-shadow">
+          <span className="text-[10px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#DEAF5D] block mb-2.5 sm:mb-3 drop-shadow">
             OLD ART, NEW MORNING • જૂની કળા, નવી સવાર
           </span>
 
           {/* Large Luxury Serif Title from Brochure */}
-          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-wide text-white drop-shadow-md leading-tight mb-4 uppercase">
+          <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-wide text-white drop-shadow-md leading-tight mb-3 sm:mb-4 uppercase">
             A New Day For India's Stories.
           </h1>
 
           {/* Subtitle from Official Brochure */}
-          <p className="text-xs sm:text-sm md:text-base text-neutral-200 font-sans tracking-wide max-w-xl mx-auto mb-8 drop-shadow leading-relaxed">
+          <p className="text-xs sm:text-sm md:text-base text-neutral-100 font-sans tracking-wide max-w-xl mx-auto mb-6 sm:mb-8 drop-shadow leading-relaxed">
             Folk art, mythology and timeless Indian design, reborn as everyday streetwear.
           </p>
 
           {/* Golden Rectangle "EXPLORE THE COLLECTION" Button */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
             <button
               onClick={() => onNavigate && onNavigate('shop')}
-              className="inline-block bg-[#DEAF5D] hover:bg-[#c99b45] text-neutral-900 text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-none shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              className="inline-block bg-[#DEAF5D] hover:bg-[#c99b45] text-neutral-900 text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-6 sm:px-8 py-3 sm:py-3.5 rounded-none shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               EXPLORE THE COLLECTION
             </button>
             <button
               onClick={() => setIsJourneyDrawerOpen(true)}
-              className="inline-block border border-white/70 hover:border-white text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-none backdrop-blur-xs transition-all hover:bg-white/10 cursor-pointer"
+              className="inline-block border border-white/70 hover:border-white text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-6 sm:px-8 py-3 sm:py-3.5 rounded-none backdrop-blur-xs transition-all hover:bg-white/10 cursor-pointer"
             >
               OUR STORY &rarr;
             </button>
