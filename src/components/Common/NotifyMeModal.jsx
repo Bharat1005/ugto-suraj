@@ -222,11 +222,6 @@ export default function NotifyMeModal({
                     <span className="font-mono font-bold text-[#BF3B2C]">{submittedLead.size}</span>
                   </div>
                 </div>
-
-                <div className="pt-2 border-t border-neutral-200 text-[10px] text-neutral-500 flex items-center justify-between">
-                  <span>Source URL Recorded</span>
-                  <span className="font-mono text-emerald-700">Google Sheet Synced ✓</span>
-                </div>
               </div>
 
               <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">

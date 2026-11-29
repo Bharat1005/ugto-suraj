@@ -648,7 +648,7 @@ export default function ContactPage({ onNavigate, onNavigateHome }) {
 
                 <div className="flex items-center justify-center gap-2 text-[11px] text-neutral-500 pt-1">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-                  <span>Privacy protected · Connected directly to Atelier Google Sheets</span>
+                  <span>Privacy protected · Your information is 100% confidential & secure</span>
                 </div>
 
               </form>
