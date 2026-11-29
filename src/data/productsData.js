@@ -139,18 +139,17 @@ export const productsData = [
     sizes: ["S", "M", "L", "XL", "XXL"],
     inStock: true,
     stockCount: 12,
-    frontImage: "/products/d3/front.webp",
+    frontImage: "/products/d3/walk.webp",
     backImage: "/products/d3/back.webp",
     sideImage: "/products/d3/side.webp",
     backWalkImage: "/products/d3/walk.webp",
     gallery: [
-      { id: "front", label: "Front Portrait View", url: "/products/d3/front.webp", type: "photo" },
+      { id: "walk", label: "Street Movement View", url: "/products/d3/walk.webp", type: "photo" },
       { id: "back", label: "Back Graphic Placement", url: "/products/d3/back.webp", type: "photo" },
-      { id: "side", label: "Side Profile View", url: "/products/d3/side.webp", type: "photo" },
-      { id: "walk", label: "Street Movement Shot", url: "/products/d3/walk.webp", type: "photo" }
+      { id: "side", label: "Side Profile View", url: "/products/d3/side.webp", type: "photo" }
     ],
     artworks: [
-      { name: "Veer Hanuman Temple Art", placement: "Front Statement Chest", file: "/products/d3/front.webp" },
+      { name: "Veer Hanuman Temple Art", placement: "Front Statement Chest", file: "/products/d3/walk.webp" },
       { name: "Sacred Script Motif", placement: "Back Upper Yoke", file: "/products/d3/back.webp" }
     ],
     story: {
