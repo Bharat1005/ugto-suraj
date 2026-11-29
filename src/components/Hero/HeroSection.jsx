@@ -69,52 +69,67 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
 
   return (
     <div className="bg-white">
-      {/* 1. CINEMATIC HERO CAMPAIGN BANNER (100% Unobstructed & Crystal Clear) */}
-      <section className="relative w-full bg-[#141210] overflow-hidden">
-        <div className="w-full aspect-[2.38/1] min-h-[260px] sm:min-h-[380px] max-h-[720px] relative">
+      {/* 1. CINEMATIC HERO BANNER SECTION (Panoramic High-Res Campaign) */}
+      <section className="relative w-full h-[90vh] min-h-[580px] max-h-[920px] overflow-hidden bg-[#141210] flex items-center justify-center">
+
+        {/* Panoramic Brand Editorial Banner */}
+        <div className="absolute inset-0 w-full h-full overflow-hidden">
           <picture>
             <source srcSet="/hero-campaign-banner.webp?v=20261129_4k" type="image/webp" />
             <img
               src="/hero-campaign-banner.jpg?v=20261129_4k"
-              alt="UGTO SURAJ Cultural Streetwear Editorial Campaign"
+              alt="UGTO SURAJ Cultural Streetwear Editorial Banner"
               fetchPriority="high"
               decoding="async"
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-[center_25%]"
             />
           </picture>
+          {/* Contrast Gradient for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/45 pointer-events-none" />
         </div>
-      </section>
 
-      {/* 2. BRAND HEADLINE & HERO CTA (Clean, Elegant & Below Banner) */}
-      <section className="py-10 sm:py-14 bg-[#FAF4EB] border-b border-[#DEAF5D]/30 text-center px-4 sm:px-6">
-        <div className="max-w-3xl mx-auto space-y-3.5">
-          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#BF3B2C] block">
+        {/* Center Content Box */}
+        <div className="relative z-10 max-w-4xl mx-auto px-6 text-center text-white mt-16 sm:mt-24">
+
+          {/* Category Tag from Official Brochure */}
+          <span className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.28em] text-[#DEAF5D] block mb-3 drop-shadow">
             OLD ART, NEW MORNING • જૂની કળા, નવી સવાર
           </span>
-          <h1 className="font-serif text-2xl sm:text-4xl md:text-5xl font-medium tracking-wide text-neutral-900 leading-tight uppercase">
+
+          {/* Large Luxury Serif Title from Brochure */}
+          <h1 className="font-serif text-3xl sm:text-5xl md:text-6xl font-normal tracking-wide text-white drop-shadow-md leading-tight mb-4 uppercase">
             A New Day For India's Stories.
           </h1>
-          <p className="text-xs sm:text-sm md:text-base text-neutral-700 font-sans tracking-wide max-w-xl mx-auto leading-relaxed">
+
+          {/* Subtitle from Official Brochure */}
+          <p className="text-xs sm:text-sm md:text-base text-neutral-200 font-sans tracking-wide max-w-xl mx-auto mb-8 drop-shadow leading-relaxed">
             Folk art, mythology and timeless Indian design, reborn as everyday streetwear.
           </p>
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
+
+          {/* Golden Rectangle "EXPLORE THE COLLECTION" Button */}
+          <div className="flex flex-wrap items-center justify-center gap-4">
             <button
               onClick={() => onNavigate && onNavigate('shop')}
-              className="inline-block bg-[#BF3B2C] hover:bg-[#992E22] text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-7 py-3.5 shadow-md transition-all cursor-pointer"
+              className="inline-block bg-[#DEAF5D] hover:bg-[#c99b45] text-neutral-900 text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-none shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               EXPLORE THE COLLECTION
             </button>
             <button
               onClick={() => setIsJourneyDrawerOpen(true)}
-              className="inline-block border border-neutral-900 text-neutral-900 hover:bg-neutral-900 hover:text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-7 py-3.5 transition-all cursor-pointer"
+              className="inline-block border border-white/70 hover:border-white text-white text-xs sm:text-[13px] font-bold uppercase tracking-[0.2em] px-8 py-3.5 rounded-none backdrop-blur-xs transition-all hover:bg-white/10 cursor-pointer"
             >
               OUR STORY &rarr;
             </button>
           </div>
-          <p className="text-[11.5px] sm:text-xs text-neutral-500 pt-2 font-serif italic">
-            Ugto Suraj means "the rising sun." We're bringing India's oldest art, stories and symbols back into everyday life.
-          </p>
         </div>
+
+      </section>
+
+      {/* 2. Intro Strip (Official Brochure Page 3) */}
+      <section className="py-6 bg-[#FAF4EB] border-b border-[#DEAF5D]/30 text-center px-4">
+        <p className="text-xs sm:text-sm font-medium text-neutral-800 max-w-3xl mx-auto leading-relaxed">
+          <strong className="text-[#BF3B2C] font-serif">Ugto Suraj means "the rising sun."</strong> We're bringing India's oldest art, stories and symbols back into everyday life, one design at a time.
+        </p>
       </section>
 
       {/* 3. FEATURED COLLECTION (Authentic Cultural Design Drops - Immediately Below Hero) */}
