@@ -75,9 +75,9 @@ export default function HeroSection({ onAddToCart, onSelectProduct, onNavigate }
         {/* Panoramic Brand Editorial Banner */}
         <div className="absolute inset-0 w-full h-full overflow-hidden">
           <picture>
-            <source srcSet="/hero-campaign-banner.webp?v=20261129_4k" type="image/webp" />
+            <source srcSet="/hero-campaign-banner.webp?v=20261129_original_hd" type="image/webp" />
             <img
-              src="/hero-campaign-banner.jpg?v=20261129_4k"
+              src="/hero-campaign-banner.jpg?v=20261129_original_hd"
               alt="UGTO SURAJ Cultural Streetwear Editorial Banner"
               fetchPriority="high"
               decoding="async"
