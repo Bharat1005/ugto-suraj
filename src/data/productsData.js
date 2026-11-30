@@ -140,17 +140,15 @@ export const productsData = [
     inStock: true,
     stockCount: 12,
     frontImage: "/products/d3/walk.webp",
-    backImage: "/products/d3/back.webp",
+    backImage: null,
     sideImage: "/products/d3/side.webp",
     backWalkImage: "/products/d3/walk.webp",
     gallery: [
       { id: "walk", label: "Street Movement View", url: "/products/d3/walk.webp", type: "photo" },
-      { id: "back", label: "Back Graphic Placement", url: "/products/d3/back.webp", type: "photo" },
       { id: "side", label: "Side Profile View", url: "/products/d3/side.webp", type: "photo" }
     ],
     artworks: [
-      { name: "Veer Hanuman Temple Art", placement: "Front Statement Chest", file: "/products/d3/walk.webp" },
-      { name: "Sacred Script Motif", placement: "Back Upper Yoke", file: "/products/d3/back.webp" }
+      { name: "Veer Hanuman Temple Art", placement: "Front Statement Chest", file: "/products/d3/walk.webp" }
     ],
     story: {
       title: "Strength, Devotion & Ancient Lineage",
