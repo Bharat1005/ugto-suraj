@@ -187,8 +187,8 @@ function App() {
       window.history.replaceState({ view: 'home' }, '', '/');
     }
     updatePageSeo({
-      title: "UGTO SURAJ (ઊગતો સૂરજ) | Authentic Indian Cultural Streetwear | Old Art, New Morning",
-      description: "Ugto Suraj (ઊગતો સૂરજ) brings India's oldest folk art, temple architecture, and Vedic mythology into modern oversized streetwear. 100% pure combed cotton with high-density archival prints.",
+      title: "UGTO SURAJ (ઊગતો સૂરજ) | Authentic Indian Cultural Streetwear",
+      description: "Ugto Suraj (ઊગતો સૂરજ) - Premium Indian cultural streetwear. Ancient folk art, Vedic mythology & temple architecture in 100% pure combed cotton.",
       url: "https://ugtosuraj.com/",
       image: "/hero-campaign-banner.jpg",
       type: "website"
